@@ -7,10 +7,10 @@
 
 | Jalon | Module | Contenu |
 |---|---|---|
-| 1. Ordonnanceur | `esinos/scheduler.py` | FCFS, SJF, SRTF (SJF préemptif), Round Robin, Priorité (non préemptive et préemptive) · diagramme de Gantt · temps d'attente / de séjour / de réponse moyens · commutations de contexte |
-| 2. Gestionnaire mémoire | `esinos/memory.py` | Pagination à la demande · traduction logique → physique · table des pages · TLB (LRU) · remplacement FIFO / LRU / Optimal **pas à pas** · anomalie de Belady · EAT |
-| 3. Bonus : fichiers | `esinos/filesystem.py` | Système de fichiers à **inodes** sur un fichier-disque (`disk.img`) : superbloc, bitmap, table d'inodes, 10 pointeurs directs + 1 indirect · créer / lire / écrire / supprimer / renommer · `fsck` |
-| 4. Menu + rapport | `esinos/menu.py`, `main.py`, `report.pdf` | Menu interactif intégré, mode démo de soutenance, rapport |
+| 1. Ordonnanceur | `code/esinos/scheduler.py` | FCFS, SJF, SRTF (SJF préemptif), Round Robin, Priorité (non préemptive et préemptive) · diagramme de Gantt · temps d'attente / de séjour / de réponse moyens · commutations de contexte |
+| 2. Gestionnaire mémoire | `code/esinos/memory.py` | Pagination à la demande · traduction logique → physique · table des pages · TLB (LRU) · remplacement FIFO / LRU / Optimal **pas à pas** · anomalie de Belady · EAT |
+| 3. Bonus : fichiers | `code/esinos/filesystem.py` | Système de fichiers à **inodes** sur un fichier-disque (`disk.img`) : superbloc, bitmap, table d'inodes, 10 pointeurs directs + 1 indirect · créer / lire / écrire / supprimer / renommer · `fsck` |
+| 4. Menu + rapport | `code/esinos/menu.py`, `code/main.py`, `report.pdf` | Menu interactif intégré, mode démo de soutenance, rapport |
 
 ---
 
@@ -23,7 +23,7 @@
 ## 2. Lancement
 
 ```bash
-cd esinos
+cd code/esinos
 python main.py                         # menu interactif
 python main.py --demo                  # démo de soutenance (Entrée entre chaque étape)
 python main.py --demo --no-pause       # démo d'une traite
@@ -101,15 +101,15 @@ Exemples fournis : `exemples/processus.csv`, `exemples/processus_cours.csv`.
 ## 7. Structure du projet
 
 ```
-esinos/
-├── main.py                  point d'entrée (menu, --demo, options)
-├── esinos/
-│   ├── __init__.py
-│   ├── scheduler.py         jalon 1 : ordonnanceur + Gantt
-│   ├── memory.py            jalon 2 : pagination, MMU, TLB, FIFO/LRU/Optimal, EAT
-│   ├── filesystem.py        jalon 3 (bonus) : système de fichiers à inodes
-│   ├── menu.py              jalon 4 : menu intégré + démo de soutenance
-│   └── ui.py                affichage (couleurs, tableaux)
+  code/
+│  ├── main.py                  point d'entrée (menu, --demo, options)
+│  ├── esinos/
+│      ├── __init__.py
+│      ├── scheduler.py         jalon 1 : ordonnanceur + Gantt
+│      ├── memory.py            jalon 2 : pagination, MMU, TLB, FIFO/LRU/Optimal, EAT
+│      ├── filesystem.py        jalon 3 (bonus) : système de fichiers à inodes
+│      ├── menu.py              jalon 4 : menu intégré + démo de soutenance
+│      └── ui.py                affichage (couleurs, tableaux)
 ├── tests/                   42 tests unitaires (unittest)
 ├── exemples/                fichiers CSV de processus
 ├── rapport/                 script qui régénère les figures et report.pdf
