@@ -136,6 +136,4 @@ minimise l'attente moyenne, Optimal ≤ LRU et FIFO, cohérence TLB ↔ table de
 - Répertoire racine unique (pas de sous-répertoires) ; pas de droits d'accès.
 - Ordonnancement mono-processeur, sans E/S bloquantes.
 
-## Auteur
 
-Nabil — Projet 4 « esinos », module Systèmes d'Exploitation, ESIN / UIR.
