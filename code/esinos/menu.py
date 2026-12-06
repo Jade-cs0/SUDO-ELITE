@@ -613,13 +613,13 @@ def about() -> None:
 
 def main_menu(disk: str = "disk.img") -> None:
     print(ui.cyan(BANNER))
-    sched, memory, files = SchedulerMenu(), MemoryMenu(), FileSystemMenu(disk)
+    sched, memory = SchedulerMenu(), MemoryMenu()
+
     try:
         while True:
             c = choose("Menu principal", [
                 "Ordonnanceur de processus",
                 "Gestionnaire mémoire",
-                "Système de fichiers (bonus)",
                 "Démonstration complète (soutenance)",
                 "À propos",
             ])
@@ -630,14 +630,13 @@ def main_menu(disk: str = "disk.img") -> None:
             elif c == "2":
                 memory.run()
             elif c == "3":
-                files.run()
-            elif c == "4":
                 demo(interactive=True)
-            elif c == "5":
+            elif c == "4":
                 about()
             else:
                 print(ui.red("  Choix invalide"))
     except Quit:
         pass
+
     print(ui.dim("Au revoir."))
     sys.exit(0)
